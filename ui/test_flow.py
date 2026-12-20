@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, RUNPOD_API_KEY
         assert client.get('/api/gallery').json()==[]
         transport.assert_called_once()
         path,payload=transport.call_args.args
-        assert path=='runsync' and set(payload['input'])=={'workflow'}
+        assert path=='runsync' and set(payload['input'])=={'workflow','images'}
         graph=payload['input']['workflow']
         assert 'Green' in graph['79']['inputs']['eyes_color']
         assert graph['41']['inputs']['batch_size']==1

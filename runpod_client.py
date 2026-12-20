@@ -1,5 +1,7 @@
 """One POST per explicit submission. No redirects, retries or format fallback."""
+import base64
 import json
+from pathlib import Path
 import os
 import re
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -15,7 +17,11 @@ def build(settings,seed,mode='workflow'):
     if mode=='prompt':
         return {'input': {'prompt': settings.prompt()}}
     if mode=='workflow':
-        return {'input': {'workflow': settings.graph(seed)}}
+        graph = settings.graph(seed)
+        pose = Path(__file__).with_name('pose.png').read_bytes()
+        image = {'name': graph['67']['inputs']['image'],
+                 'image': base64.b64encode(pose).decode('ascii')}
+        return {'input': {'workflow': graph, 'images': [image]}}
     raise ValueError('Invalid RUNPOD_INPUT_MODE')
 
 def request(path, payload=None):

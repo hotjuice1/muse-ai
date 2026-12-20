@@ -1,4 +1,4 @@
-"""Shared presets for plain RunPod prompts and ComfyUI Character Prompt Builder 2.5.0."""
+"""Shared presets for plain RunPod prompts and ComfyUI Character Prompt Builder."""
 import json
 from pathlib import Path
 from typing import Literal
@@ -38,6 +38,9 @@ class Settings(BaseModel):
                      preset_location='-', location=PLACES[self.place], time_of_day='-', weather='-',
                      season='-', light_type=LIGHT[self.light], light_quality='-',
                      prompt_prefix='Portrait of one fictional adult.', prompt_suffix=OUTFIT,
+                     # Required by the deployed Scene node even for human portraits.
+                     spaceship_background='-', spaceship_environment='-', spaceship_lighting='-',
+                     engine_glow_intensity='moderate', scene_color_palette='None/Natural',
                      enforce_subjects_only=True)
         for i,view in enumerate(['front view','back view','right side view','front view'],1):
             scene[f'panel{i}_camera_view'] = view

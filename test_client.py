@@ -1,3 +1,5 @@
+import base64
+from pathlib import Path
 import json
 import unittest
 from unittest.mock import patch
@@ -16,6 +18,11 @@ class Contract(unittest.TestCase):
         self.assertEqual(graph['45']['inputs']['text'],['80',0])
         self.assertEqual(graph['44']['inputs']['seed'],42)
         self.assertEqual(graph['67']['inputs']['image'],'pose.png')
+        scene=graph['80']['inputs']
+        for field in ('spaceship_background','spaceship_environment','spaceship_lighting'):
+            self.assertEqual(scene[field],'-')
+        self.assertEqual(scene['engine_glow_intensity'],'moderate')
+        self.assertEqual(scene['scene_color_palette'],'None/Natural')
         for node in graph.values():
             for value in node['inputs'].values():
                 if isinstance(value,list):
@@ -37,7 +44,11 @@ class Contract(unittest.TestCase):
         post=send.call_args.args[0]
         self.assertEqual(post.full_url,'https://api.runpod.ai/v2/iuxs4jl8r4sma3/runsync')
         self.assertEqual(post.get_header('Authorization'),'Bearer fake')
-        self.assertEqual(json.loads(post.data),{'input':{'workflow':self.p.graph(1)}})
+        payload=json.loads(post.data)['input']
+        self.assertEqual(payload['workflow'],self.p.graph(1))
+        pose,=payload['images']
+        self.assertEqual(pose['name'],payload['workflow']['67']['inputs']['image'])
+        self.assertEqual(base64.b64decode(pose['image'],validate=True),Path('pose.png').read_bytes())
         self.assertEqual(api.build(self.p,1,'prompt'),{'input':{'prompt':self.p.prompt()}})
         self.assertIn('green eyes',self.p.prompt())
         send.side_effect=TimeoutError
