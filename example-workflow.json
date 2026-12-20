@@ -1,0 +1,361 @@
+{
+  "input": {
+    "workflow": {
+      "39": {
+        "inputs": {
+          "clip_name": "qwen_3_4b_fp4_mixed.safetensors",
+          "type": "lumina2",
+          "device": "default"
+        },
+        "class_type": "CLIPLoader",
+        "_meta": {
+          "title": "CLIPLoader"
+        }
+      },
+      "40": {
+        "inputs": {
+          "vae_name": "diffusion_pytorch_model.safetensors"
+        },
+        "class_type": "VAELoader",
+        "_meta": {
+          "title": "VAELoader"
+        }
+      },
+      "41": {
+        "inputs": {
+          "width": 512,
+          "height": 720,
+          "batch_size": 1
+        },
+        "class_type": "EmptySD3LatentImage",
+        "_meta": {
+          "title": "EmptySD3LatentImage"
+        }
+      },
+      "44": {
+        "inputs": {
+          "model": [
+            "47",
+            0
+          ],
+          "positive": [
+            "45",
+            0
+          ],
+          "negative": [
+            "65",
+            0
+          ],
+          "latent_image": [
+            "41",
+            0
+          ],
+          "seed": 42,
+          "steps": 8,
+          "cfg": 1,
+          "sampler_name": "res_2m",
+          "scheduler": "beta57",
+          "denoise": 1
+        },
+        "class_type": "KSampler",
+        "_meta": {
+          "title": "KSampler"
+        }
+      },
+      "45": {
+        "inputs": {
+          "clip": [
+            "39",
+            0
+          ],
+          "text": [
+            "80",
+            0
+          ]
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIPTextEncode"
+        }
+      },
+      "47": {
+        "inputs": {
+          "model": [
+            "73",
+            0
+          ],
+          "shift": 3
+        },
+        "class_type": "ModelSamplingAuraFlow",
+        "_meta": {
+          "title": "ModelSamplingAuraFlow"
+        }
+      },
+      "65": {
+        "inputs": {
+          "clip": [
+            "39",
+            0
+          ],
+          "text": "asymmetrical eyes, exaggerated makeup, smiling, teeth showing, harsh shadows, low resolution, blurry skin, distorted face, extra facial features, cartoon, anime, overexposed highlights, saturated colors, noisy image, watermark, text, jewelry, accessories, messy hair, wide angle distortion"
+        },
+        "class_type": "CLIPTextEncode",
+        "_meta": {
+          "title": "CLIPTextEncode"
+        }
+      },
+      "66": {
+        "inputs": {
+          "samples": [
+            "44",
+            0
+          ],
+          "vae": [
+            "40",
+            0
+          ]
+        },
+        "class_type": "VAEDecode",
+        "_meta": {
+          "title": "VAEDecode"
+        }
+      },
+      "67": {
+        "inputs": {
+          "image": "pose.png"
+        },
+        "class_type": "LoadImage",
+        "_meta": {
+          "title": "LoadImage"
+        }
+      },
+      "72": {
+        "inputs": {
+          "name": "Z-Image-Turbo-Fun-Controlnet-Union-2.1-lite-2602-8steps.safetensors"
+        },
+        "class_type": "ModelPatchLoader",
+        "_meta": {
+          "title": "ModelPatchLoader"
+        }
+      },
+      "73": {
+        "inputs": {
+          "model": [
+            "97",
+            0
+          ],
+          "model_patch": [
+            "72",
+            0
+          ],
+          "vae": [
+            "40",
+            0
+          ],
+          "image": [
+            "74",
+            0
+          ],
+          "strength": 1
+        },
+        "class_type": "QwenImageDiffsynthControlnet",
+        "_meta": {
+          "title": "QwenImageDiffsynthControlnet"
+        }
+      },
+      "74": {
+        "inputs": {
+          "image": [
+            "67",
+            0
+          ],
+          "detect_hand": "disable",
+          "detect_body": "enable",
+          "detect_face": "enable",
+          "resolution": 512,
+          "bbox_detector": "yolox_l.onnx",
+          "pose_estimator": "dw-ll_ucoco_384_bs5.torchscript.pt",
+          "scale_stick_for_xinsr_cn": "disable"
+        },
+        "class_type": "DWPreprocessor",
+        "_meta": {
+          "title": "DWPreprocessor"
+        }
+      },
+      "79": {
+        "inputs": {
+          "gender": "Woman",
+          "age": 30,
+          "nationality_1": "-",
+          "nationality_2": "-",
+          "nationality_mix": 0,
+          "body_type": "-",
+          "height": "-",
+          "body_weight": "-",
+          "waist_size": "-",
+          "breast_shape": "-",
+          "breast_size": "-",
+          "breast_cup_size": "-",
+          "bum_size": "-",
+          "eyes_color": "Natural Green (muted or mixed with hazel/gold)",
+          "hair_color": "Auburn",
+          "hair_length": "Shoulder length",
+          "facial_expression": "Neutral"
+        },
+        "class_type": "Character Prompt Builder Female Person",
+        "_meta": {
+          "title": "Character Prompt Builder Female Person"
+        }
+      },
+      "80": {
+        "inputs": {
+          "settings1": [
+            "79",
+            0
+          ],
+          "num_people": "1",
+          "artistic_style": "professional photography",
+          "character_sheet_render_style": "comic",
+          "num_panels": "4",
+          "camera_lens": "-",
+          "camera_horizontal_angle": "-",
+          "camera_vertical_angle": "-",
+          "camera_shot": "close-up",
+          "camera_view": "front view",
+          "preset_location": "-",
+          "location": "in a photography studio",
+          "time_of_day": "-",
+          "weather": "-",
+          "season": "-",
+          "light_type": "Soft ambient light",
+          "light_quality": "-",
+          "prompt_prefix": "Portrait of one fictional adult.",
+          "prompt_suffix": "She is fully dressed in a navy jacket over a white crew-neck shirt.",
+          "enforce_subjects_only": true,
+          "panel1_camera_view": "front view",
+          "panel1_camera_shot": "wide",
+          "panel2_camera_view": "back view",
+          "panel2_camera_shot": "wide",
+          "panel3_camera_view": "right side view",
+          "panel3_camera_shot": "wide",
+          "panel4_camera_view": "front view",
+          "panel4_camera_shot": "close-up"
+        },
+        "class_type": "Character Prompt Builder Scene",
+        "_meta": {
+          "title": "Character Prompt Builder Scene"
+        }
+      },
+      "90": {
+        "inputs": {
+          "image": [
+            "66",
+            0
+          ],
+          "model": [
+            "97",
+            0
+          ],
+          "clip": [
+            "39",
+            0
+          ],
+          "vae": [
+            "40",
+            0
+          ],
+          "positive": [
+            "45",
+            0
+          ],
+          "negative": [
+            "65",
+            0
+          ],
+          "bbox_detector": [
+            "91",
+            0
+          ],
+          "sam_model_opt": [
+            "92",
+            0
+          ],
+          "guide_size": 512,
+          "guide_size_for": true,
+          "max_size": 1024,
+          "seed": 43,
+          "steps": 5,
+          "cfg": 1,
+          "sampler_name": "euler_ancestral",
+          "scheduler": "beta",
+          "denoise": 0.3,
+          "feather": 5,
+          "noise_mask": true,
+          "force_inpaint": true,
+          "bbox_threshold": 0.5,
+          "bbox_dilation": 10,
+          "bbox_crop_factor": 3,
+          "sam_detection_hint": "center-1",
+          "sam_dilation": 0,
+          "sam_threshold": 0.93,
+          "sam_bbox_expansion": 0,
+          "sam_mask_hint_threshold": 0.7,
+          "sam_mask_hint_use_negative": "False",
+          "drop_size": 10,
+          "wildcard": "",
+          "cycle": 1,
+          "inpaint_model": false,
+          "noise_mask_feather": 20,
+          "tiled_encode": false,
+          "tiled_decode": false
+        },
+        "class_type": "FaceDetailer",
+        "_meta": {
+          "title": "FaceDetailer"
+        }
+      },
+      "91": {
+        "inputs": {
+          "model_name": "bbox/face_yolov8m.pt"
+        },
+        "class_type": "UltralyticsDetectorProvider",
+        "_meta": {
+          "title": "UltralyticsDetectorProvider"
+        }
+      },
+      "92": {
+        "inputs": {
+          "model_name": "sam_vit_b_01ec64.pth",
+          "device_mode": "AUTO"
+        },
+        "class_type": "SAMLoader",
+        "_meta": {
+          "title": "SAMLoader"
+        }
+      },
+      "95": {
+        "inputs": {
+          "images": [
+            "90",
+            0
+          ],
+          "filename_prefix": "ComfyUI"
+        },
+        "class_type": "SaveImage",
+        "_meta": {
+          "title": "SaveImage"
+        }
+      },
+      "97": {
+        "inputs": {
+          "unet_name": "z-image-turbo_fp8_scaled_e4m3fn_KJ.safetensors",
+          "weight_dtype": "default"
+        },
+        "class_type": "UNETLoader",
+        "_meta": {
+          "title": "UNETLoader"
+        }
+      }
+    }
+  }
+}

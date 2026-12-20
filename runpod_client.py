@@ -1,40 +1,43 @@
-"""Server-side adapter. Accept only reviewed preset data from the application."""
+"""One POST per explicit submission. No redirects, retries or format fallback."""
 import json
 import os
 import re
-from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from presets import Settings
 
-def build(character, scene, shot, seed):
-    if type(seed) is not int or not 0 <= seed < 2**53:
-        raise ValueError("Invalid seed")
-    if any(not isinstance(x, str) or not x.strip() for x in (character, scene, shot)):
-        raise ValueError("Empty preset")
-    graph = json.loads(Path(__file__).with_name("workflow.json").read_text())
-    graph["2"]["inputs"]["text"] = ", ".join(
-        ["editorial illustration", "adult woman age 30", character, scene, shot])
-    graph["5"]["inputs"]["seed"] = seed
-    return {"input": {"workflow": graph}}
+ENDPOINT = 'iuxs4jl8r4sma3'
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+def build(settings,seed,mode='prompt'):
+    if mode=='prompt':
+        return {'input': {'prompt': settings.prompt()}}
+    if mode=='workflow':
+        return {'input': {'workflow': settings.graph(seed)}}
+    raise ValueError('Invalid RUNPOD_INPUT_MODE')
 
 def request(path, payload=None):
-    endpoint = os.environ["RUNPOD_IMAGE_ENDPOINT_ID"]
-    if not re.fullmatch(r"[a-zA-Z0-9_-]+", endpoint):
-        raise ValueError("Invalid endpoint ID")
-    req = Request(f"https://api.runpod.ai/v2/{endpoint}/{path}",
+    endpoint = os.getenv('RUNPOD_IMAGE_ENDPOINT_ID', ENDPOINT)
+    if not re.fullmatch(r'[a-zA-Z0-9_-]+', endpoint):
+        raise ValueError('Invalid endpoint ID')
+    req = Request(f'https://api.runpod.ai/v2/{endpoint}/{path}',
                   data=json.dumps(payload).encode() if payload is not None else None,
-                  headers={"Authorization": "Bearer " + os.environ["RUNPOD_API_KEY"],
-                           "Content-Type": "application/json"})
-    with urlopen(req, timeout=30) as response:
+                  headers={'Authorization': 'Bearer ' + os.environ['RUNPOD_API_KEY'].strip(),
+                           'Content-Type': 'application/json'})
+    with build_opener(NoRedirect()).open(req, timeout=120 if payload else 30) as response:
         return json.load(response)
 
-def submit(character, scene, shot, seed):
-    return request("run", build(character, scene, shot, seed))["id"]
+def submit(settings,seed):
+    return request('runsync',build(settings,seed,os.getenv('RUNPOD_INPUT_MODE','prompt')))
 
 def status(job_id):
-    if not re.fullmatch(r"[a-zA-Z0-9_-]+", job_id):
-        raise ValueError("Invalid job ID")
-    return request("status/" + job_id)
+    if not isinstance(job_id,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,160}',job_id):
+        raise ValueError('Invalid job ID')
+    return request('status/'+job_id)
 
-if __name__ == "__main__":
-    print(json.dumps(build("copper bob, green eyes, navy coat", "rainy Paris street, evening",
-                           "warm window light, medium shot", 42), indent=2))
+if __name__ == '__main__':
+    import sys
+    settings = Settings(portrait=True,hair='auburn',place='studio',eyes='green')
+    print(json.dumps(build(settings,42,'workflow' if '--workflow' in sys.argv else 'prompt'),indent=2))
