@@ -1,0 +1,464 @@
+{
+  "version": "2.4.1",
+  "revision": "a8b39d61522839497fc092ad91f1560b9639dcae",
+  "person": {
+    "age": {
+      "title": "Возраст",
+      "min": 18,
+      "max": 90,
+      "initial": 30
+    },
+    "nationality_1": {
+      "title": "Тип внешности",
+      "options": {
+        "-": "Без уточнения",
+        "Afghan": "Афганская",
+        "Albanian": "Албанская",
+        "American": "Американская",
+        "Argentine": "Аргентинская",
+        "Australian": "Австралийская",
+        "Austrian": "Австрийская",
+        "Belgian": "Бельгийская",
+        "Brazilian": "Бразильская",
+        "British": "Британская",
+        "Bulgarian": "Болгарская",
+        "Canadian": "Канадская",
+        "Chilean": "Чилийская",
+        "Chinese": "Китайская",
+        "Colombian": "Колумбийская",
+        "Croatian": "Хорватская",
+        "Cuban": "Кубинская",
+        "Czech": "Чешская",
+        "Danish": "Датская",
+        "Dutch": "Голландская",
+        "Egyptian": "Египетская",
+        "Ethiopian": "Эфиопская",
+        "Filipino": "Филиппинская",
+        "Finnish": "Финская",
+        "French": "Французская",
+        "German": "Немецкая",
+        "Greek": "Греческая",
+        "Hungarian": "Венгерская",
+        "Indian": "Индийская",
+        "Indonesian": "Индонезийская",
+        "Iranian": "Иранская",
+        "Iraqi": "Иракская",
+        "Irish": "Ирландская",
+        "Israeli": "Израильская",
+        "Italian": "Итальянская",
+        "Japanese": "Японская",
+        "Jordanian": "Иорданская",
+        "Korean": "Корейская",
+        "Lebanese": "Ливанская",
+        "Malaysian": "Малайзийская",
+        "Mexican": "Мексиканская",
+        "Moroccan": "Марокканская",
+        "Nigerian": "Нигерийская",
+        "Norwegian": "Норвежская",
+        "Pakistani": "Пакистанская",
+        "Peruvian": "Перуанская",
+        "Polish": "Польская",
+        "Portuguese": "Португальская",
+        "Romanian": "Румынская",
+        "Russian": "Русская",
+        "Saudi": "Саудовская",
+        "Scottish": "Шотландская",
+        "Serbian": "Сербская",
+        "Singaporean": "Сингапурская",
+        "South African": "Южноафриканская",
+        "Spanish": "Испанская",
+        "Swedish": "Шведская",
+        "Swiss": "Швейцарская",
+        "Syrian": "Сирийская",
+        "Thai": "Тайская",
+        "Turkish": "Турецкая",
+        "Ukrainian": "Украинская",
+        "Venezuelan": "Венесуэльская",
+        "Vietnamese": "Вьетнамская",
+        "Welsh": "Валлийская"
+      }
+    },
+    "face_shape": {
+      "title": "Форма лица",
+      "options": {
+        "-": "Любая",
+        "Oval": "Овал",
+        "Round": "Круг",
+        "Square": "Квадрат",
+        "Heart-shaped": "Сердце",
+        "Long": "Вытянутая",
+        "Rectangle": "Прямоугольник",
+        "Diamond": "Ромб",
+        "Triangle": "Треугольник",
+        "Inverted Triangle": "Обратный треугольник"
+      }
+    },
+    "skin_tone": {
+      "title": "Тон кожи",
+      "options": {
+        "-": "Любой",
+        "Very fair (porcelain, ivory)": "Фарфоровый",
+        "Fair (light beige, creamy)": "Светло-бежевый",
+        "Light (peach, light sand)": "Персиковый",
+        "Light-medium (warm beige, honey)": "Медовый",
+        "Medium (golden, olive, tan)": "Золотистый",
+        "Medium-deep (caramel, bronze)": "Бронзовый",
+        "Tan (sun-kissed, golden brown)": "Загорелый",
+        "Olive (neutral olive, light brown)": "Оливковый",
+        "Deep tan (amber, copper)": "Янтарный",
+        "Brown (medium brown, walnut)": "Ореховый",
+        "Dark brown (espresso, chocolate)": "Шоколадный",
+        "Very dark (mahogany, deep ebony)": "Махагон",
+        "Ebony (rich, cool black-brown)": "Эбеновый"
+      }
+    },
+    "eyes_color": {
+      "title": "Цвет глаз",
+      "options": {
+        "Natural Medium Brown (warm brown)": "Карие",
+        "Natural Dark Brown (almost black)": "Тёмно-карие",
+        "Natural Light Brown (amber or honey, golden brown)": "Светло-карие",
+        "Natural Hazel (brown with green or gold flecks)": "Ореховые",
+        "Natural Grey (light to deep grey)": "Серые",
+        "Natural Blue (light to deep blue)": "Голубые",
+        "Natural Green (muted or mixed with hazel/gold)": "Зелёные",
+        "Natural Amber (golden or coppery brown)": "Янтарные"
+      }
+    },
+    "hair_color": {
+      "title": "Цвет волос",
+      "options": {
+        "Brown": "Шатен",
+        "Black": "Чёрные",
+        "Blonde": "Блонд",
+        "Red": "Рыжие",
+        "Auburn": "Рыже-каштановые",
+        "Chestnut": "Каштановые",
+        "Gray": "Седые",
+        "White": "Белые",
+        "Platinum Blonde": "Платиновый блонд",
+        "Strawberry Blonde": "Клубничный блонд",
+        "Ash Blonde": "Пепельный блонд",
+        "Light Brown": "Русые",
+        "Dark Brown": "Тёмный шатен",
+        "Copper": "Медные",
+        "Burgundy": "Бордовые",
+        "Silver": "Серебристые"
+      }
+    },
+    "hair_length": {
+      "title": "Длина волос",
+      "options": {
+        "Shoulder length": "До плеч",
+        "Very short": "Очень короткие",
+        "Short": "Короткие",
+        "Ear length": "До ушей",
+        "Chin length": "До подбородка",
+        "Neck length": "До шеи",
+        "Medium": "Средние",
+        "Long": "Длинные",
+        "Mid-back length": "До лопаток",
+        "Waist length": "До талии"
+      }
+    },
+    "hair_style": {
+      "title": "Причёска",
+      "options": {
+        "-": "Любая",
+        "Straight": "Прямые",
+        "Wavy": "Волнистые",
+        "Curly": "Кудри",
+        "Bob cut": "Боб",
+        "Pixie cut": "Пикси",
+        "Braided": "Косы",
+        "Ponytail": "Хвост",
+        "Updo": "Высокая",
+        "Messy bun": "Небрежный пучок",
+        "Beach waves": "Пляжные волны",
+        "Afro": "Афро",
+        "Middle part": "Прямой пробор"
+      }
+    },
+    "body_type": {
+      "title": "Телосложение",
+      "options": {
+        "-": "Любое",
+        "Normal weight": "Среднее",
+        "Slim": "Стройное",
+        "Fit": "Спортивное",
+        "Curvy": "Округлое",
+        "Muscular": "Мускулистое",
+        "Plump": "Пышное",
+        "Chubby": "Полное",
+        "Tall": "Высокий рост",
+        "Well-built": "Крепкое"
+      }
+    },
+    "makeup": {
+      "title": "Макияж",
+      "options": {
+        "-": "Без уточнения",
+        "Natural Makeup": "Естественный",
+        "Classic Makeup": "Классический",
+        "Glam Makeup": "Вечерний",
+        "Retro Makeup": "Ретро",
+        "Gothic Makeup": "Готический",
+        "Dewy Makeup": "Влажный эффект"
+      }
+    }
+  },
+  "fashion": {
+    "tops": {
+      "title": "Верх",
+      "options": {
+        "Sweater": "Свитер",
+        "T-shirt": "Футболка",
+        "Blouse": "Блуза",
+        "Button-up shirt": "Рубашка",
+        "Long sleeve shirt": "Лонгслив",
+        "Hoodie": "Худи",
+        "Cardigan": "Кардиган",
+        "Pullover": "Джемпер",
+        "Denim jacket": "Джинсовая куртка",
+        "Leather jacket": "Кожаная куртка",
+        "Blazer": "Жакет",
+        "Tunic": "Туника",
+        "Sweatshirt": "Свитшот",
+        "Satin blouse": "Блуза из атласа"
+      }
+    },
+    "pants": {
+      "title": "Низ",
+      "options": {
+        "Jeans": "Джинсы",
+        "Trousers": "Брюки",
+        "Skirt": "Юбка",
+        "Cargo pants": "Карго",
+        "Dress pants": "Классические брюки",
+        "Midi skirt": "Юбка миди",
+        "Maxi skirt": "Юбка макси",
+        "Pencil skirt": "Юбка-карандаш",
+        "Pleated skirt": "Плиссированная юбка",
+        "Wide-leg pants": "Широкие брюки"
+      }
+    },
+    "dresses": {
+      "title": "Платье",
+      "options": {
+        "Midi dress": "Миди",
+        "A-line dress": "А-силуэт",
+        "Ball gown": "Бальное",
+        "Boho dress": "Бохо",
+        "Cocktail dress": "Коктейльное",
+        "Kimono dress": "Кимоно",
+        "Maxi dress": "Макси",
+        "Pleated dress": "Плиссированное",
+        "Shirt dress": "Платье-рубашка",
+        "Sheath dress": "Футляр",
+        "Sundress": "Сарафан",
+        "Sweater dress": "Вязаное",
+        "Wrap dress": "С запахом"
+      }
+    },
+    "tops_color": {
+      "title": "Цвет верха",
+      "options": {
+        "Navy": "Тёмно-синий",
+        "White": "Белый",
+        "Black": "Чёрный",
+        "Blue": "Синий",
+        "Red": "Красный",
+        "Burgundy": "Бордовый",
+        "Pink": "Розовый",
+        "Lavender": "Лавандовый",
+        "Emerald": "Изумрудный",
+        "Yellow": "Жёлтый",
+        "Brown": "Коричневый",
+        "Beige": "Бежевый",
+        "Cream": "Кремовый",
+        "Grey": "Серый",
+        "Silver": "Серебряный",
+        "Gold": "Золотой"
+      }
+    },
+    "pants_color": {
+      "title": "Цвет низа",
+      "options": {
+        "Navy": "Тёмно-синий",
+        "White": "Белый",
+        "Black": "Чёрный",
+        "Blue": "Синий",
+        "Red": "Красный",
+        "Burgundy": "Бордовый",
+        "Pink": "Розовый",
+        "Lavender": "Лавандовый",
+        "Emerald": "Изумрудный",
+        "Yellow": "Жёлтый",
+        "Brown": "Коричневый",
+        "Beige": "Бежевый",
+        "Cream": "Кремовый",
+        "Grey": "Серый",
+        "Silver": "Серебряный",
+        "Gold": "Золотой"
+      }
+    },
+    "dresses_color": {
+      "title": "Цвет платья",
+      "options": {
+        "Navy": "Тёмно-синий",
+        "White": "Белый",
+        "Black": "Чёрный",
+        "Blue": "Синий",
+        "Red": "Красный",
+        "Burgundy": "Бордовый",
+        "Pink": "Розовый",
+        "Lavender": "Лавандовый",
+        "Emerald": "Изумрудный",
+        "Yellow": "Жёлтый",
+        "Brown": "Коричневый",
+        "Beige": "Бежевый",
+        "Cream": "Кремовый",
+        "Grey": "Серый",
+        "Silver": "Серебряный",
+        "Gold": "Золотой"
+      }
+    }
+  },
+  "scene": {
+    "preset_location": {
+      "title": "Место съёмки",
+      "options": {
+        "in a bustling Parisian café with outdoor seating": "Кафе в Париже",
+        "in a sunlit artist's studio with canvases": "Мастерская художника",
+        "in a minimalist white-walled room": "Белая студия",
+        "in a sun-drenched Mediterranean courtyard café": "Средиземноморский дворик",
+        "in a modern art museum atrium with skylights": "Музей искусства",
+        "in a city park with benches and trees": "Городской парк",
+        "on a sandy beach with gentle waves": "Песчаный пляж",
+        "inside a modern apartment living room": "Гостиная",
+        "on a busy city sidewalk with storefronts": "Городская улица",
+        "on a rooftop terrace overlooking the skyline": "Терраса на крыше",
+        "in a backyard garden with blooming flowers": "Цветущий сад",
+        "on a hiking trail in the mountains": "Горная тропа",
+        "on a city street at night under streetlights": "Ночная улица",
+        "in a ballroom with chandeliers": "Бальный зал",
+        "by a lakeside dock with calm water": "Озеро",
+        "in a snowy city park with bare trees": "Заснеженный парк",
+        "in a desert landscape with sand dunes": "Песчаные дюны",
+        "in a log cabin with a fireplace": "Дом с камином",
+        "in a Japanese garden with a koi pond": "Японский сад",
+        "in a contemporary art gallery with white walls": "Галерея",
+        "at a harbor with boats and docks": "Гавань",
+        "at a jazz lounge with a live band and dim lighting": "Джаз-клуб",
+        "at a bustling flower market with colorful bouquets": "Цветочный рынок",
+        "in a cozy bookshop with floor-to-ceiling shelves": "Книжный магазин",
+        "at a rooftop garden with string lights": "Сад на крыше"
+      }
+    },
+    "camera_shot": {
+      "title": "План",
+      "options": {
+        "medium": "По пояс",
+        "medium close up": "По грудь",
+        "close-up": "Крупный",
+        "full": "В полный рост"
+      }
+    },
+    "light_type": {
+      "title": "Освещение",
+      "options": {
+        "Soft ambient light": "Мягкий свет",
+        "Natural sunlight": "Солнечный свет",
+        "Sunset glow": "Закат",
+        "Candlelight": "Свечи",
+        "Moonlight": "Лунный свет",
+        "Dappled sunlight": "Свет сквозь листву",
+        "City streetlights": "Уличные фонари",
+        "Studio lighting": "Студийный",
+        "Golden hour light": "Золотой час",
+        "Blue hour light": "Синий час",
+        "Neon lights": "Неон",
+        "Softbox lighting": "Софтбокс"
+      }
+    },
+    "time_of_day": {
+      "title": "Время суток",
+      "options": {
+        "-": "Любое",
+        "Dawn": "Рассвет",
+        "Morning": "Утро",
+        "Midday": "Полдень",
+        "Afternoon": "День",
+        "Golden Hour": "Золотой час",
+        "Sunset": "Закат",
+        "Dusk": "Сумерки",
+        "Evening": "Вечер",
+        "Night": "Ночь",
+        "Midnight": "Полночь",
+        "Blue Hour": "Синий час"
+      }
+    },
+    "season": {
+      "title": "Сезон",
+      "options": {
+        "-": "Любой",
+        "Spring": "Весна",
+        "Summer": "Лето",
+        "Autumn": "Осень",
+        "Winter": "Зима"
+      }
+    },
+    "weather": {
+      "title": "Погода",
+      "options": {
+        "-": "Любая",
+        "Sunny": "Солнечно",
+        "Cloudy": "Облачно",
+        "Overcast": "Пасмурно",
+        "Rainy": "Дождь",
+        "Stormy": "Гроза",
+        "Snowy": "Снег",
+        "Foggy": "Туман",
+        "Misty": "Дымка",
+        "Windy": "Ветрено",
+        "Clear": "Ясно"
+      }
+    },
+    "artistic_style": {
+      "title": "Стиль",
+      "options": {
+        "professional photography": "Фотография",
+        "analog film": "Аналоговая плёнка",
+        "black and white": "Чёрно-белый",
+        "cinematic film": "Кинематографичный",
+        "polaroid photo": "Полароид",
+        "muted color": "Приглушённые тона"
+      }
+    }
+  },
+  "fashionKeys": [
+    "fashion_aesthetic",
+    "tops",
+    "tops_color",
+    "tops_material",
+    "pants",
+    "pants_color",
+    "pants_material",
+    "dresses",
+    "dresses_color",
+    "dresses_material",
+    "legs",
+    "legs_color",
+    "underwear",
+    "underwear_color",
+    "underwear_material",
+    "capes",
+    "capes_color",
+    "capes_material",
+    "hats",
+    "hats_color",
+    "womens_suits",
+    "womens_suits_primary_color",
+    "womens_suits_accent_color"
+  ]
+}

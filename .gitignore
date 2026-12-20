@@ -4,3 +4,7 @@ __pycache__/
 node_modules/
 dist/
 muse.sqlite*
+
+.deps/
+.venv/
+ui/preview/

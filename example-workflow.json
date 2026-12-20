@@ -97,7 +97,7 @@
             "39",
             0
           ],
-          "text": "asymmetrical eyes, exaggerated makeup, smiling, teeth showing, harsh shadows, low resolution, blurry skin, distorted face, extra facial features, cartoon, anime, overexposed highlights, saturated colors, noisy image, watermark, text, jewelry, accessories, messy hair, wide angle distortion"
+          "text": "asymmetrical eyes, exaggerated makeup, smiling, teeth showing, harsh shadows, low resolution, blurry skin, distorted face, extra facial features, cartoon, anime, overexposed highlights, saturated colors, noisy image, watermark, text, jewelry, accessories, messy hair, wide angle distortion, nudity, bare chest, see-through clothing, multiple people"
         },
         "class_type": "CLIPTextEncode",
         "_meta": {
@@ -185,11 +185,8 @@
       "79": {
         "inputs": {
           "gender": "Woman",
-          "age": 30,
-          "nationality_1": "-",
           "nationality_2": "-",
           "nationality_mix": 0,
-          "body_type": "-",
           "height": "-",
           "body_weight": "-",
           "waist_size": "-",
@@ -197,10 +194,17 @@
           "breast_size": "-",
           "breast_cup_size": "-",
           "bum_size": "-",
+          "facial_expression": "Neutral",
+          "age": 30,
+          "nationality_1": "-",
+          "face_shape": "-",
+          "skin_tone": "-",
           "eyes_color": "Natural Green (muted or mixed with hazel/gold)",
           "hair_color": "Auburn",
           "hair_length": "Shoulder length",
-          "facial_expression": "Neutral"
+          "hair_style": "-",
+          "body_type": "-",
+          "makeup": "-"
         },
         "class_type": "Character Prompt Builder Female Person",
         "_meta": {
@@ -210,33 +214,33 @@
       "80": {
         "inputs": {
           "settings1": [
-            "79",
+            "81",
             0
           ],
           "num_people": "1",
-          "artistic_style": "professional photography",
           "character_sheet_render_style": "comic",
           "num_panels": "4",
           "camera_lens": "-",
           "camera_horizontal_angle": "-",
           "camera_vertical_angle": "-",
-          "camera_shot": "close-up",
           "camera_view": "front view",
-          "preset_location": "-",
-          "location": "in a photography studio",
-          "time_of_day": "-",
-          "weather": "-",
-          "season": "-",
-          "light_type": "Soft ambient light",
+          "location": "",
           "light_quality": "-",
-          "prompt_prefix": "Portrait of one fictional adult.",
-          "prompt_suffix": "She is fully dressed in a navy jacket over a white crew-neck shirt.",
+          "prompt_prefix": "One fictional adult woman, fully clothed.",
+          "prompt_suffix": "Natural skin texture. The outfit is opaque and fully covers the torso.",
           "spaceship_background": "-",
           "spaceship_environment": "-",
           "spaceship_lighting": "-",
           "engine_glow_intensity": "moderate",
           "scene_color_palette": "None/Natural",
           "enforce_subjects_only": true,
+          "preset_location": "in a minimalist white-walled room",
+          "camera_shot": "close-up",
+          "light_type": "Softbox lighting",
+          "time_of_day": "-",
+          "season": "-",
+          "weather": "-",
+          "artistic_style": "professional photography",
           "panel1_camera_view": "front view",
           "panel1_camera_shot": "wide",
           "panel2_camera_view": "back view",
@@ -359,6 +363,38 @@
         "class_type": "UNETLoader",
         "_meta": {
           "title": "UNETLoader"
+        }
+      },
+      "81": {
+        "class_type": "Character Prompt Builder Female Fashion",
+        "inputs": {
+          "fashion_aesthetic": "-",
+          "tops": "Sweater",
+          "tops_color": "Navy",
+          "tops_material": "-",
+          "pants": "Jeans",
+          "pants_color": "Navy",
+          "pants_material": "-",
+          "dresses": "-",
+          "dresses_color": "-",
+          "dresses_material": "-",
+          "legs": "-",
+          "legs_color": "-",
+          "underwear": "-",
+          "underwear_color": "-",
+          "underwear_material": "-",
+          "capes": "-",
+          "capes_color": "-",
+          "capes_material": "-",
+          "hats": "-",
+          "hats_color": "-",
+          "womens_suits": "-",
+          "womens_suits_primary_color": "-",
+          "womens_suits_accent_color": "-",
+          "settings_in": [
+            "79",
+            0
+          ]
         }
       }
     },

@@ -4,9 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "python test_ui.py",
+    "test": "npm run build && npm run preview-build && python test_ui.py && python test_flow.py",
     "build": "vite build",
-    "dev": "vite"
+    "dev": "vite",
+    "preview-build": "vite build --mode preview --outDir preview"
   },
   "keywords": [],
   "author": "",

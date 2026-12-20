@@ -1,0 +1,9 @@
+.git
+.env*
+.venv
+.deps
+__pycache__
+muse.sqlite*
+ui/dist
+ui/node_modules
+ui/preview

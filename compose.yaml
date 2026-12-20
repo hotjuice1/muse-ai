@@ -1,0 +1,12 @@
+services:
+  muse:
+    build: .
+    ports:
+      - "127.0.0.1:3030:3030"
+    volumes:
+      - muse_data:/data
+    environment:
+      - RUNPOD_API_KEY
+      - RUNPOD_IMAGE_ENDPOINT_ID
+volumes:
+  muse_data:

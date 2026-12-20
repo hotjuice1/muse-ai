@@ -2,4 +2,4 @@ fastapi>=0.115
 pydantic>=2.7
 uvicorn
 pillow
-httpx
+opencv-python-headless==4.12.0.88
