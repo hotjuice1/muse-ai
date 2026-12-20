@@ -1,0 +1,9 @@
+{
+  "1":{"class_type":"CheckpointLoaderSimple","inputs":{"ckpt_name":"sd_xl_base_1.0.safetensors"}},
+  "2":{"class_type":"CLIPTextEncode","inputs":{"clip":["1",1],"text":"editorial illustration, adult woman age 30, copper bob, green eyes, navy coat, rainy Paris street, evening, warm window light, medium shot"}},
+  "3":{"class_type":"CLIPTextEncode","inputs":{"clip":["1",1],"text":"child, teenager, nudity, photograph, watermark, text, blurry"}},
+  "4":{"class_type":"EmptyLatentImage","inputs":{"width":832,"height":1216,"batch_size":1}},
+  "5":{"class_type":"KSampler","inputs":{"model":["1",0],"positive":["2",0],"negative":["3",0],"latent_image":["4",0],"seed":42,"steps":28,"cfg":6.5,"sampler_name":"euler","scheduler":"normal","denoise":1}},
+  "6":{"class_type":"VAEDecode","inputs":{"samples":["5",0],"vae":["1",2]}},
+  "7":{"class_type":"SaveImage","inputs":{"images":["6",0],"filename_prefix":"muse"}}
+}
