@@ -86,3 +86,9 @@ small{font-size:11px}.photo svg{display:none}
 .like{top:8px;right:8px;font-size:11px;padding:7px 9px}
 .selectors select{width:47%;font-size:13px;padding:9px}
 }
+.empty{padding:10vh 0;text-align:center;display:grid;justify-items:center}
+.empty svg{width:44px;height:44px;color:#aaa;margin-bottom:24px}
+.empty h2{margin:0}.empty p{max-width:380px;margin:12px auto 24px}
+.privacy{display:flex;align-items:center}.privacy input{width:20px;height:20px;accent-color:#ff7799}
+.secondary{margin:18px auto 0}
+[role=alert]{color:#ff7799}

@@ -7,10 +7,11 @@ with sync_playwright() as pw:
         page.set_default_timeout(2500)
         page.route('http://localhost/',lambda route:route.fulfill(path='dist/index.html'))
         page.goto('http://localhost/')
+        page.locator('nav button').nth(1).click()
         page.wait_for_selector('article')
         page.evaluate('document.fonts.ready')
         page.screenshot(path=f'/workspace/muse-{w}.jpg',quality=90)
-        for i in [1,2,0]:
+        for i in [2,0,1]:
             page.locator('nav button').nth(i).click()
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         page.locator('.like').first.click()
@@ -18,9 +19,9 @@ with sync_playwright() as pw:
         assert page.locator('article').count()==1
         page.locator('.photo').first.click()
         page.locator('dialog .primary').click()
-        page.locator('textarea').fill('Сумерки')
-        page.locator('form button').click()
+        page.locator('input[type=checkbox]').check()
+        page.locator('form .secondary').click()
         page.locator('.entry').first.click()
-        assert page.locator('textarea').input_value()=='Сумерки'
+        assert page.locator('input[type=checkbox]').is_checked()
         page.close()
         print(w,'OK')
