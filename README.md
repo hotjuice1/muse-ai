@@ -16,13 +16,13 @@
 
 ## Два контракта
 
-- RUNPOD_INPUT_MODE=prompt по умолчанию. В example.json приведён запрос с input.prompt. Сервер формирует текст по выбранным параметрам. Имя остаётся в Muse. В этом режиме контейнер сам определяет граф, подстановку текста, число изображений и источники позы. Нужно сверить реализацию обработчика.
-- RUNPOD_INPUT_MODE=workflow включайте только при подтверждённой поддержке input.workflow. В workflow.json сохранён оригинал Z-Image Turbo с исправленным экранированием ключей _meta. В example-workflow.json показана подготовленная версия на 512×720 с batch_size=1. Граф требует pose.png в ComfyUI/input, модели и расширения из исходного графа. Сайт не загружает позу. Вариант для отправки обходит узел 88 без заданной замены, соединяя 80 с 45 напрямую. Узлы 44 и 90 получают новые seed. Генерация на GPU и состав контейнера не подтверждены.
+- RUNPOD_INPUT_MODE=prompt оставлен для других обработчиков. Запрос из example-prompt.json на текущем endpoint вернул ошибку Missing 'workflow' parameter.
+- RUNPOD_INPUT_MODE=workflow по умолчанию. Сервер отправляет input.workflow, имя остаётся в Muse. В workflow.json сохранён оригинал Z-Image Turbo с исправленным экранированием ключей _meta. В example-workflow.json показана подготовленная версия на 512×720 с batch_size=1. Граф требует pose.png в ComfyUI/input, модели и расширения из исходного графа. Сайт не загружает позу. Вариант для отправки обходит узел 88 без заданной замены, соединяя 80 с 45 напрямую. Узлы 44 и 90 получают новые seed. Генерация на GPU и состав контейнера не подтверждены.
 
 В presets.py заданы поля [Female Person](https://github.com/euan-gwd/comfyui-character-prompt-builder/blob/main/node_defs/female_person.py) и [Scene](https://github.com/euan-gwd/comfyui-character-prompt-builder/blob/main/node_defs/scene.py) для версии 2.5.0. Списки значений взяты из [character_prompt.json](https://github.com/euan-gwd/comfyui-character-prompt-builder/blob/main/resources/character_prompt.json). Сохранение внешности ограничено параметрами, точное совпадение лица не гарантируется. Место задаётся для кадра. Демофотографии Unsplash используются только для макета.
 
 ## Локальные проверки без запросов к RunPod
 
-- `python runpod_client.py` и `python runpod_client.py --workflow` печатают примеры.
+- `python runpod_client.py` и `python runpod_client.py --prompt` печатают примеры.
 - `python -m unittest -v` проверяет контракт, защиту повторов и видимость.
 - В ui после сборки выполните `npm test` и `python test_flow.py`. Требуются Python Playwright и Chromium по пути /usr/bin/chromium. Тесты подменяют транспорт.

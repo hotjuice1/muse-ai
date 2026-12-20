@@ -12,7 +12,8 @@ from fastapi.testclient import TestClient
 
 root = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(root))
-with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, RUNPOD_API_KEY='fake',RUNPOD_INPUT_MODE='prompt'):
+with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, RUNPOD_API_KEY='fake'):
+    os.environ.pop('RUNPOD_INPUT_MODE', None)
     os.chdir(tmp)
     import server
     client=TestClient(server.app)
@@ -46,7 +47,10 @@ with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, RUNPOD_API_KEY
         assert client.get('/api/gallery').json()==[]
         transport.assert_called_once()
         path,payload=transport.call_args.args
-        assert path=='runsync' and 'green eyes' in payload['input']['prompt']
-        assert 'Мира' not in payload['input']['prompt']
+        assert path=='runsync' and set(payload['input'])=={'workflow'}
+        graph=payload['input']['workflow']
+        assert 'Green' in graph['79']['inputs']['eyes_color']
+        assert graph['41']['inputs']['batch_size']==1
+        assert 'Мира' not in str(payload)
         browser.close()
         print('Vue → FastAPI → simulated RunPod → private JPEG OK')

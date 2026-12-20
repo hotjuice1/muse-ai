@@ -11,7 +11,7 @@ class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args):
         return None
 
-def build(settings,seed,mode='prompt'):
+def build(settings,seed,mode='workflow'):
     if mode=='prompt':
         return {'input': {'prompt': settings.prompt()}}
     if mode=='workflow':
@@ -30,7 +30,7 @@ def request(path, payload=None):
         return json.load(response)
 
 def submit(settings,seed):
-    return request('runsync',build(settings,seed,os.getenv('RUNPOD_INPUT_MODE','prompt')))
+    return request('runsync',build(settings,seed,os.getenv('RUNPOD_INPUT_MODE','workflow')))
 
 def status(job_id):
     if not isinstance(job_id,str) or not re.fullmatch(r'[a-zA-Z0-9_-]{1,160}',job_id):
@@ -40,4 +40,4 @@ def status(job_id):
 if __name__ == '__main__':
     import sys
     settings = Settings(portrait=True,hair='auburn',place='studio',eyes='green')
-    print(json.dumps(build(settings,42,'workflow' if '--workflow' in sys.argv else 'prompt'),indent=2))
+    print(json.dumps(build(settings,42,'prompt' if '--prompt' in sys.argv else 'workflow'),indent=2))

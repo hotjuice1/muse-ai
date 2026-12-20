@@ -73,7 +73,7 @@ def finish(job,result):
 def create(data:Job,request:Request):
     if not os.getenv('RUNPOD_API_KEY','').strip():
         raise HTTPException(503,'На сервере не настроен ключ RunPod')
-    if os.getenv('RUNPOD_INPUT_MODE','prompt') not in ('prompt','workflow'):
+    if os.getenv('RUNPOD_INPUT_MODE','workflow') not in ('prompt','workflow'):
         raise HTTPException(503,'Проверьте RUNPOD_INPUT_MODE')
     job=data.request_id
     # Reserve the action before any network I/O, including concurrent or repeated POSTs.

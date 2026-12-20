@@ -37,7 +37,8 @@ class Contract(unittest.TestCase):
         post=send.call_args.args[0]
         self.assertEqual(post.full_url,'https://api.runpod.ai/v2/iuxs4jl8r4sma3/runsync')
         self.assertEqual(post.get_header('Authorization'),'Bearer fake')
-        self.assertEqual(json.loads(post.data),{'input':{'prompt':self.p.prompt()}})
+        self.assertEqual(json.loads(post.data),{'input':{'workflow':self.p.graph(1)}})
+        self.assertEqual(api.build(self.p,1,'prompt'),{'input':{'prompt':self.p.prompt()}})
         self.assertIn('green eyes',self.p.prompt())
         send.side_effect=TimeoutError
         with self.assertRaises(TimeoutError): api.submit(self.p,1)
