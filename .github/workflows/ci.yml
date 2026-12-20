@@ -1,0 +1,45 @@
+name: Muse
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python -m unittest -v
+      - run: npm ci --prefix ui
+      - run: npm test --prefix ui
+        env:
+          CHROMIUM_PATH: ''
+      - run: docker compose build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: muse-demo
+          path: ui/preview/index.html
+  deploy:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && vars.MUSE_DEPLOY_ENABLED == 'true'
+    runs-on: [self-hosted, muse]
+    environment: production
+    concurrency: muse-production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker compose -p muse up -d --build --wait
+        env:
+          RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+      - run: curl --fail --retry 5 --retry-connrefused http://127.0.0.1:3030/api/catalog -o /dev/null

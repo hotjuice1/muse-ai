@@ -57,7 +57,7 @@ with (
         sync_playwright() as pw,
     ):
         browser = pw.chromium.launch(
-            executable_path="/usr/bin/chromium", args=["--no-sandbox"]
+            executable_path=os.getenv("CHROMIUM_PATH", "/usr/bin/chromium") or None, args=["--no-sandbox"]
         )
         page = browser.new_page(viewport={"width": 390, "height": 844})
         page.set_default_timeout(8000)

@@ -42,3 +42,7 @@ python -m uvicorn server:app --host 127.0.0.1 --port 3030
 ## Тесты без расходов
 
 Установите requirements-dev.txt и Chromium по пути /usr/bin/chromium. Из корня проекта запустите `python -m unittest -v` и `npm test --prefix ui`. Транспорт в тестах подменён. Для необязательной проверки check_plugin.py поместите локальную копию плагина указанной ревизии в каталог museplugin с resources/character_prompt.json, добавьте его родительский каталог в PYTHONPATH и выполните `python check_plugin.py`.
+
+## GitHub Actions
+
+При push в main и pull request выполняются тесты, сборка Docker и сохранение демо. Для ручного развёртывания подключите доверенный сервер с Docker Compose и GitHub runner с меткой muse. Задайте секрет RUNPOD_API_KEY в окружении production и переменную репозитория MUSE_DEPLOY_ENABLED=true. Запустите Muse через Run workflow из main. Порт 3030 доступен только на сервере. Тесты не используют платный ключ.

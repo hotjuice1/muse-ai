@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
     browser = pw.chromium.launch(
-        executable_path="/usr/bin/chromium", args=["--no-sandbox"]
+        executable_path=os.getenv("CHROMIUM_PATH", "/usr/bin/chromium") or None, args=["--no-sandbox"]
     )
     for w, h in [(1440, 960), (768, 1024), (390, 844), (320, 640)]:
         page = browser.new_page(viewport={"width": w, "height": h})
