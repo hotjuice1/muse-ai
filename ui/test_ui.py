@@ -1,0 +1,26 @@
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+    for w,h in [(1440,960),(768,1024),(390,844),(320,640)]:
+        page=browser.new_page(viewport=dict(width=w,height=h))
+        page.set_default_timeout(2500)
+        page.route('http://localhost/',lambda route:route.fulfill(path='dist/index.html'))
+        page.goto('http://localhost/')
+        page.wait_for_selector('article')
+        page.evaluate('document.fonts.ready')
+        page.screenshot(path=f'/workspace/muse-{w}.jpg',quality=90)
+        for i in [1,2,0]:
+            page.locator('nav button').nth(i).click()
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        page.locator('.like').first.click()
+        page.locator('nav button').last.click()
+        assert page.locator('article').count()==1
+        page.locator('.photo').first.click()
+        page.locator('dialog .primary').click()
+        page.locator('textarea').fill('Сумерки')
+        page.locator('form button').click()
+        page.locator('.entry').first.click()
+        assert page.locator('textarea').input_value()=='Сумерки'
+        page.close()
+        print(w,'OK')
