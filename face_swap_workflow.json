@@ -1,0 +1,368 @@
+{
+  "39": {
+    "inputs": {
+      "clip_name": "qwen_3_4b_fp4_mixed.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "40": {
+    "inputs": {
+      "vae_name": "diffusion_pytorch_model.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "41": {
+    "inputs": {
+      "width": 512,
+      "height": 720,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "44": {
+    "inputs": {
+      "seed": 1013760297964990,
+      "steps": 8,
+      "cfg": 1,
+      "sampler_name": "res_2m",
+      "scheduler": "beta57",
+      "denoise": 1,
+      "model": [
+        "47",
+        0
+      ],
+      "positive": [
+        "45",
+        0
+      ],
+      "negative": [
+        "65",
+        0
+      ],
+      "latent_image": [
+        "41",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "45": {
+    "inputs": {
+      "text": [
+        "88",
+        0
+      ],
+      "clip": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "47": {
+    "inputs": {
+      "shift": 3,
+      "sampling": "flow",
+      "model": [
+        "97",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "65": {
+    "inputs": {
+      "text": "asymmetrical eyes, exaggerated makeup, smiling, teeth showing, harsh shadows, low resolution, blurry skin, distorted face, extra facial features, cartoon, anime, overexposed highlights, saturated colors, noisy image, watermark, text, jewelry, accessories, messy hair, wide angle distortion",
+      "clip": [
+        "39",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Prompt)"
+    }
+  },
+  "66": {
+    "inputs": {
+      "samples": [
+        "44",
+        0
+      ],
+      "vae": [
+        "40",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "79": {
+    "inputs": {
+      "UNKNOWN": "Woman",
+      "UNKNOWN_1": 25,
+      "UNKNOWN_2": "British",
+      "UNKNOWN_3": "-",
+      "UNKNOWN_4": 0,
+      "UNKNOWN_5": "-",
+      "UNKNOWN_6": "-",
+      "UNKNOWN_7": "-",
+      "UNKNOWN_8": "-",
+      "UNKNOWN_9": "-",
+      "UNKNOWN_10": "-",
+      "UNKNOWN_11": "-",
+      "UNKNOWN_12": "-",
+      "UNKNOWN_13": "Square",
+      "UNKNOWN_14": "Natural Blue (light to deep blue)",
+      "UNKNOWN_15": "Almond",
+      "UNKNOWN_16": "Roman (Aquiline)",
+      "UNKNOWN_17": "Very small (petite, delicate)",
+      "UNKNOWN_18": "Biting Lips",
+      "UNKNOWN_19": "Natural",
+      "UNKNOWN_20": "-",
+      "UNKNOWN_21": "-",
+      "UNKNOWN_22": "-",
+      "UNKNOWN_23": "-",
+      "UNKNOWN_24": "Black",
+      "UNKNOWN_25": "Light (peach, light sand)",
+      "UNKNOWN_26": "highly detailed skin texture",
+      "UNKNOWN_27": "subtle dimples",
+      "UNKNOWN_28": "noticeable freckles",
+      "UNKNOWN_29": "-",
+      "UNKNOWN_30": "-",
+      "UNKNOWN_31": "-",
+      "UNKNOWN_32": "-",
+      "UNKNOWN_33": "highly detailed",
+      "UNKNOWN_34": "complex iris texture",
+      "UNKNOWN_35": "-",
+      "UNKNOWN_36": "-",
+      "UNKNOWN_37": "-",
+      "UNKNOWN_38": "-",
+      "UNKNOWN_39": "-"
+    },
+    "_meta": {}
+  },
+  "80": {
+    "inputs": {
+      "UNKNOWN": "1",
+      "UNKNOWN_1": "professional photography",
+      "UNKNOWN_2": "photorealistic",
+      "UNKNOWN_3": "2",
+      "UNKNOWN_4": "front view",
+      "UNKNOWN_5": "wide",
+      "UNKNOWN_6": "-",
+      "UNKNOWN_7": "-",
+      "UNKNOWN_8": "-",
+      "UNKNOWN_9": "-",
+      "UNKNOWN_10": "-",
+      "UNKNOWN_11": "-",
+      "UNKNOWN_12": "-",
+      "UNKNOWN_13": "-",
+      "UNKNOWN_14": "-",
+      "UNKNOWN_15": "-",
+      "UNKNOWN_16": "-",
+      "UNKNOWN_17": "-",
+      "UNKNOWN_18": "",
+      "UNKNOWN_19": "-",
+      "UNKNOWN_20": "-",
+      "UNKNOWN_21": "-",
+      "UNKNOWN_22": "-",
+      "UNKNOWN_23": "-",
+      "UNKNOWN_24": "-",
+      "UNKNOWN_25": "-",
+      "UNKNOWN_26": "-",
+      "UNKNOWN_27": "None/Natural",
+      "UNKNOWN_28": "moderate",
+      "UNKNOWN_29": "ultra realistic studio portrait of a woman, centered symmetrical face, neutral expression, direct eye contact, no hands,",
+      "UNKNOWN_30": "",
+      "UNKNOWN_31": false,
+      "settings1": [
+        "79",
+        0
+      ]
+    },
+    "_meta": {}
+  },
+  "88": {
+    "inputs": {
+      "find": "She is completely nude and her breasts and nipples are visible, her hands and fingers are visible.",
+      "replace": "",
+      "text": [
+        "80",
+        0
+      ]
+    },
+    "class_type": "Text Find and Replace",
+    "_meta": {
+      "title": "Text Find and Replace"
+    }
+  },
+  "90": {
+    "inputs": {
+      "guide_size": 512,
+      "guide_size_for": true,
+      "max_size": 1024,
+      "seed": 693637130028125,
+      "steps": 5,
+      "cfg": 1,
+      "sampler_name": "euler_ancestral",
+      "scheduler": "beta",
+      "denoise": 0.3,
+      "feather": 5,
+      "noise_mask": true,
+      "force_inpaint": true,
+      "bbox_threshold": 0.5,
+      "bbox_dilation": 10,
+      "bbox_crop_factor": 3,
+      "sam_detection_hint": "center-1",
+      "sam_dilation": 0,
+      "sam_threshold": 0.93,
+      "sam_bbox_expansion": 0,
+      "sam_mask_hint_threshold": 0.7,
+      "sam_mask_hint_use_negative": "False",
+      "drop_size": 10,
+      "wildcard": "",
+      "cycle": 1,
+      "inpaint_model": false,
+      "noise_mask_feather": 20,
+      "tiled_encode": false,
+      "tiled_decode": false,
+      "image": [
+        "98",
+        0
+      ],
+      "model": [
+        "97",
+        0
+      ],
+      "clip": [
+        "39",
+        0
+      ],
+      "vae": [
+        "40",
+        0
+      ],
+      "positive": [
+        "45",
+        0
+      ],
+      "negative": [
+        "65",
+        0
+      ],
+      "bbox_detector": [
+        "91",
+        0
+      ],
+      "sam_model_opt": [
+        "92",
+        0
+      ]
+    },
+    "class_type": "FaceDetailer",
+    "_meta": {
+      "title": "FaceDetailer"
+    }
+  },
+  "91": {
+    "inputs": {
+      "model_name": "bbox/face_yolov8m.pt"
+    },
+    "class_type": "UltralyticsDetectorProvider",
+    "_meta": {
+      "title": "UltralyticsDetectorProvider"
+    }
+  },
+  "92": {
+    "inputs": {
+      "model_name": "sam_vit_b_01ec64.pth",
+      "device_mode": "AUTO"
+    },
+    "class_type": "SAMLoader",
+    "_meta": {
+      "title": "SAMLoader (Impact)"
+    }
+  },
+  "95": {
+    "inputs": {
+      "filename_prefix": "ComfyUI",
+      "images": [
+        "90",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "97": {
+    "inputs": {
+      "unet_name": "z-image-turbo_fp8_scaled_e4m3fn_KJ.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "98": {
+    "inputs": {
+      "enabled": true,
+      "swap_model": "inswapper_128.onnx",
+      "facedetection": "retinaface_resnet50",
+      "face_restore_model": "GFPGANv1.4.pth",
+      "face_restore_visibility": 0.95,
+      "codeformer_weight": 0.5,
+      "detect_gender_input": "no",
+      "detect_gender_source": "no",
+      "input_faces_index": "0",
+      "source_faces_index": "0",
+      "console_log_level": 1,
+      "input_image": [
+        "66",
+        0
+      ],
+      "source_image": [
+        "99",
+        0
+      ]
+    },
+    "class_type": "ReActorFaceSwap",
+    "_meta": {
+      "title": "ReActor 🌌 Fast Face Swap"
+    }
+  },
+  "99": {
+    "inputs": {
+      "image": "1 (1).png"
+    },
+    "class_type": "LoadImage",
+    "_meta": {
+      "title": "Load Image"
+    }
+  }
+}

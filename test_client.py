@@ -47,7 +47,15 @@ class Contract(unittest.TestCase):
         )
         self.assertEqual(len(graph["80"]["inputs"]), 33)
         self.assertEqual(graph["80"]["inputs"]["engine_glow_intensity"], "moderate")
-        self.assertEqual(graph["45"]["inputs"]["text"], ["80", 0])
+        if "98" in graph:
+            original = json.loads((ROOT / "face_swap_workflow.json").read_text())
+            for key in ("98", "88", "45", "47"):
+                self.assertEqual(graph[key], original[key])
+            for node in graph.values():
+                self.assertIn("class_type", node)
+                self.assertFalse(any(k.startswith("UNKNOWN") for k in node["inputs"]))
+        else:
+            self.assertEqual(graph["45"]["inputs"]["text"], ["80", 0])
         self.assertEqual(graph["44"]["inputs"]["seed"], 42)
 
     def test_portrait(self):

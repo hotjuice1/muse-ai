@@ -13,7 +13,7 @@ RUN --mount=type=secret,id=ca,target=/run/secrets/ca \
     if [ -f /run/secrets/ca ]; then export PIP_CERT=/run/secrets/ca; fi && pip install --no-cache-dir -r requirements.txt && useradd --create-home muse && mkdir /data && chown muse /data
 COPY --from=build --chown=muse:muse /app/ui/dist ./ui/dist
 COPY --chown=muse:muse ui/src/catalog.json ./ui/src/catalog.json
-COPY --chown=muse:muse server.py presets.py images.py runpod_client.py reference.py workflow.json pose.png LICENSE.character-prompt-builder ./
+COPY --chown=muse:muse server.py presets.py images.py runpod_client.py reference.py workflow.json face_swap_workflow.json pose.png LICENSE.character-prompt-builder ./
 ENV MUSE_DB=/data/muse.sqlite
 USER muse
 CMD ["python", "-m", "uvicorn", "server:app", "--host", "0.0.0.0", "--port", "3030"]

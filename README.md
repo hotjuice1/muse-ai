@@ -46,3 +46,5 @@ python -m uvicorn server:app --host 127.0.0.1 --port 3030
 ## GitHub Actions
 
 При push в main и pull request выполняются тесты, сборка Docker и сохранение демо. Для ручного развёртывания подключите доверенный сервер с Docker Compose и GitHub runner с меткой muse. Задайте секрет RUNPOD_API_KEY в окружении production и переменную репозитория MUSE_DEPLOY_ENABLED=true. Запустите Muse через Run workflow из main. Порт 3030 доступен только на сервере. Тесты не используют платный ключ.
+
+Для кадров с референсом используется face_swap_workflow.json. При сборке запроса узлы 79 и 80 получают типы и параметры Character Prompt Builder вместо UNKNOWN, между ними добавляется одежда (81). Узел 99 получает face.png с портретом владельца. Сохранены Text Find and Replace (88), ReActor (98) и FaceDetailer (90). Эти расширения нужны в контейнере ComfyUI. Демо содержит снимок из предыдущей версии.

@@ -117,7 +117,16 @@ class Settings:
     def graph(self, seed):
         if type(seed) is not int or not 0 <= seed < 2**53:
             raise ValueError("Invalid seed")
-        graph = json.loads((ROOT / "workflow.json").read_text())
+        swap = not self.portrait and self.reference is not None
+        template = "face_swap_workflow.json" if swap else "workflow.json"
+        graph = json.loads((ROOT / template).read_text(encoding="utf-8"))
+        if swap:
+            # The export has UNKNOWN widget names and no class_type on these nodes.
+            graph["79"]["class_type"] = "Character Prompt Builder Female Person"
+            graph["80"]["class_type"] = "Character Prompt Builder Scene"
+            for key in ("79", "80"):
+                graph[key]["_meta"] = {"title": graph[key]["class_type"]}
+            graph["99"]["inputs"]["image"] = "face.png"
         person, fashion, scene = self.inputs()
         graph["79"]["inputs"] = person
         graph["81"] = {
@@ -125,41 +134,17 @@ class Settings:
             "inputs": fashion,
         }
         graph["80"]["inputs"] = scene
-        del graph["88"]
-        graph["45"]["inputs"]["text"] = ["80", 0]
+        if not swap:
+            del graph["88"]
+            graph["45"]["inputs"]["text"] = ["80", 0]
         graph["44"]["inputs"]["seed"] = seed
         graph["90"]["inputs"]["seed"] = seed ^ 1
         graph["65"]["inputs"]["text"] += (
             ", nudity, bare chest, see-through clothing, multiple people"
         )
-        if not self.portrait:
+        if not self.portrait and not swap:
             # Do not impose the close-up studio pose on a wider shot.
             for key in ("67", "72", "73", "74"):
                 del graph[key]
             graph["47"]["inputs"]["model"] = ["97", 0]
-            if self.reference is not None:
-                # Reuse the supplied face-swap workflow on the generated fictional portrait.
-                graph["99"] = {
-                    "class_type": "LoadImage",
-                    "inputs": {"image": "face.png"},
-                }
-                graph["98"] = {
-                    "class_type": "ReActorFaceSwap",
-                    "inputs": {
-                        "enabled": True,
-                        "swap_model": "inswapper_128.onnx",
-                        "facedetection": "retinaface_resnet50",
-                        "face_restore_model": "GFPGANv1.4.pth",
-                        "face_restore_visibility": 0.95,
-                        "codeformer_weight": 0.5,
-                        "detect_gender_input": "no",
-                        "detect_gender_source": "no",
-                        "input_faces_index": "0",
-                        "source_faces_index": "0",
-                        "console_log_level": 1,
-                        "input_image": ["66",0],
-                        "source_image": ["99",0],
-                    },
-                }
-                graph["90"]["inputs"]["image"] = ["98", 0]
         return graph
