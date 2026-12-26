@@ -77,6 +77,10 @@ class Integration(TestCase):
         self.assertNotIn("Мира", str(payload))
         self.assertEqual(payload["workflow"]["79"]["inputs"]["face_shape"], "Oval")
         self.assertEqual(payload["images"][0]["name"], "face.png")
+        self.assertEqual(payload["workflow"]["98"]["class_type"], "ReActorFaceSwap")
+        self.assertEqual(payload["workflow"]["90"]["inputs"]["image"], ["98", 0])
+        stored = s.query("SELECT image FROM jobs WHERE id=?", (job,))[0]["image"]
+        self.assertEqual(stored, s.decode(self.completed["output"]))
         self.assertEqual(self.post(self.photo(job)).status_code, 404)
         published = self.post(
             self.photo(portrait, private=False, use_reference=False)

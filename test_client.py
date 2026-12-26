@@ -8,7 +8,6 @@ from PIL import Image
 
 import runpod_client as api
 from presets import CAT, ROOT, Settings, options
-from reference import LAYOUT
 
 
 class Contract(unittest.TestCase):
@@ -61,7 +60,7 @@ class Contract(unittest.TestCase):
         )
 
     def test_reference(self):
-        for shot, (_, cy) in LAYOUT.items():
+        for shot in ("close-up", "medium close up", "medium", "full"):
             settings = Settings.photo(
                 self.p.person,
                 {"dresses": "Shirt dress"},
@@ -72,12 +71,19 @@ class Contract(unittest.TestCase):
             self.check_graph(data)
             graph = data["workflow"]
             self.assertEqual(graph["81"]["inputs"]["tops"], "-")
-            self.assertEqual(graph["44"]["inputs"]["latent_image"], ["102", 0])
-            self.assertEqual(graph["102"]["inputs"]["mask"], ["100", 1])
+            self.assertEqual(graph["44"]["inputs"]["latent_image"], ["41", 0])
+            self.assertEqual(graph["98"]["class_type"], "ReActorFaceSwap")
+            self.assertEqual(graph["98"]["inputs"]["input_image"], ["66", 0])
+            self.assertEqual(graph["98"]["inputs"]["source_image"], ["99", 0])
+            self.assertEqual(graph["98"]["inputs"]["swap_model"], "inswapper_128.onnx")
+            self.assertEqual(graph["90"]["inputs"]["image"], ["98", 0])
+            self.assertEqual(graph["95"]["inputs"]["images"], ["90", 0])
+            self.assertIn("fully clothed", graph["80"]["inputs"]["prompt_prefix"])
+            self.assertIn("nudity", graph["65"]["inputs"]["text"])
             im = Image.open(io.BytesIO(base64.b64decode(data["images"][0]["image"])))
-            self.assertEqual(im.size, (512, 720))
-            self.assertEqual(im.getpixel((0, 0))[3], 0)
-            self.assertEqual(im.getpixel((256, cy))[3], 255)
+            source = Image.open(io.BytesIO(self.image)).convert("RGB")
+            self.assertEqual(im.size, source.size)
+            self.assertEqual(im.convert("RGB").tobytes(), source.tobytes())
 
     def test_no_reference(self):
         settings = Settings.photo(
@@ -89,6 +95,7 @@ class Contract(unittest.TestCase):
         data = api.build(settings, 42)["input"]
         self.check_graph(data)
         self.assertNotIn("images", data)
+        self.assertNotIn("98", data["workflow"])
         self.assertEqual(data["workflow"]["81"]["inputs"]["dresses"], "-")
         self.assertEqual(data["workflow"]["80"]["inputs"]["weather"], "Rainy")
 

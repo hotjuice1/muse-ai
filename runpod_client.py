@@ -24,9 +24,9 @@ def build(settings, seed):
         image = Path(__file__).with_name("pose.png").read_bytes()
         name = "pose.png"
     elif settings.reference is not None:
-        from reference import face_png
+        from reference import portrait_png
 
-        image = face_png(settings.reference, settings.scene["camera_shot"])
+        image = portrait_png(settings.reference)
         name = "face.png"
     else:
         return {"input": data}

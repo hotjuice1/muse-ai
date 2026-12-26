@@ -169,18 +169,6 @@ def finish(job, result):
     if state == "COMPLETED":
         try:
             image = decode(result.get("output"))
-            original = query(
-                """SELECT parent.image, child.settings FROM jobs child
-                    JOIN jobs parent ON child.character_id=parent.id AND parent.owner=child.owner
-                    WHERE child.id=? AND child.use_reference=1 AND parent.portrait=1""",
-                (job,),
-            )
-            if original:
-                from reference import finish_face
-
-                source = original[0]
-                shot = json.loads(source["settings"])["scene"]["camera_shot"]
-                image = finish_face(source["image"], shot, image)
         except (ValueError, OSError, Image.DecompressionBombError):
             query("UPDATE jobs SET state='invalid_image' WHERE id=?", (job,))
             return {"state": "invalid_image"}

@@ -138,20 +138,28 @@ class Settings:
                 del graph[key]
             graph["47"]["inputs"]["model"] = ["97", 0]
             if self.reference is not None:
-                # LoadImage outputs inverse alpha as the noise mask. Exterior is regenerated.
-                del graph["41"]
-                graph["100"] = {
+                # Reuse the supplied face-swap workflow on the generated fictional portrait.
+                graph["99"] = {
                     "class_type": "LoadImage",
                     "inputs": {"image": "face.png"},
                 }
-                graph["101"] = {
-                    "class_type": "VAEEncode",
-                    "inputs": {"pixels": ["100", 0], "vae": ["40", 0]},
+                graph["98"] = {
+                    "class_type": "ReActorFaceSwap",
+                    "inputs": {
+                        "enabled": True,
+                        "swap_model": "inswapper_128.onnx",
+                        "facedetection": "retinaface_resnet50",
+                        "face_restore_model": "GFPGANv1.4.pth",
+                        "face_restore_visibility": 0.95,
+                        "codeformer_weight": 0.5,
+                        "detect_gender_input": "no",
+                        "detect_gender_source": "no",
+                        "input_faces_index": "0",
+                        "source_faces_index": "0",
+                        "console_log_level": 1,
+                        "input_image": ["66",0],
+                        "source_image": ["99",0],
+                    },
                 }
-                graph["102"] = {
-                    "class_type": "SetLatentNoiseMask",
-                    "inputs": {"samples": ["101", 0], "mask": ["100", 1]},
-                }
-                graph["44"]["inputs"]["latent_image"] = ["102", 0]
-                graph["90"]["inputs"]["denoise"] = 0.12
+                graph["90"]["inputs"]["image"] = ["98", 0]
         return graph
